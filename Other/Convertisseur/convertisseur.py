@@ -1,6 +1,4 @@
-
-while True:
-    menu = """
+menu = """
 ╔══════════════════════════════════════════════╗
 ║                  MENU PRINCIPAL              ║
 ╠══════════════════════════════════════════════╣
@@ -10,38 +8,51 @@ while True:
 ╚══════════════════════════════════════════════╝
 """
 
-    # convertisseur decimal en binaire
-    def convert_dec_bin(number, list_bin=[]):
 
-        if number == 0:
-            return number
-        elif number < 0:
-            return "number postivie !"
+# convertisseur decimal en binaire
+def convert_dec_bin(nombre, list_bin=None):
+    if list_bin is None:
+        list_bin = []
+    if nombre == 0:
+        return nombre
+    elif nombre < 0:
+        raise ValueError("nombre positivie !")
 
-        q = number // 2
+    q = nombre // 2
 
-        verif = q * 2
-        if verif == number: # verifie si le reste egale le chiffre de division trouver
-            list_bin.append(0)
-            convert_dec_bin(q) # recommence le processus de division avec le resultat de q en nombre
-        else:
-            list_bin.append(1) # si c'est non alors ajoute 1
-            convert_dec_bin(q) # recommence le processus de division avec le resultat de q en nombre
+    verif = q * 2
+    if verif == nombre:  # verifie si le reste egale le chiffre de division trouver
+        list_bin.append(0)
+        convert_dec_bin(
+            q
+        )  # recommence le processus de division avec le resultat de q en nombre
+    else:
+        list_bin.append(1)  # si c'est non alors ajoute 1
+        convert_dec_bin(
+            q
+        )  # recommence le processus de division avec le resultat de q en nombre
 
-        return list_bin[::-1]
+    return list_bin[::-1]
 
     # convertisseur bits(binary digits) en decimal
-    def convert_bin_dec(number):
 
-        digit = str(number)[::-1]
+
+def convert_bin_dec(number):
+
+    if number.digits():
+        chiffre = str(number)[::-1]
         decimal = 0
 
         # effectue le calcul du dernier chiffre au premier 'chiffre x 2 puissance n'
-        for i, l in enumerate(digit):
-            decimal += int(l) * 2**i
+        for i, c in enumerate(chiffre):
+            decimal += int(c) * 2**i
         return decimal
+    else:
+        raise ValueError("Chiffre seulement ")
 
-    if __name__ == "__main__":
+
+if __name__ == "__main__":
+    while True:
         try:
             choice_convert = int(input(menu + "\nVotre choix : "))
             if choice_convert == 0:
@@ -51,7 +62,7 @@ while True:
                     break
                 else:
                     b = convert_dec_bin(choice)
-                    t = ''.join(str(number) for number in b)
+                    t = "".join(str(number) for number in b)
                     print(f"In bits is {t}")
             elif choice_convert == 1:
                 choice = int(input("\nBits has convert (90 for exit) : "))
