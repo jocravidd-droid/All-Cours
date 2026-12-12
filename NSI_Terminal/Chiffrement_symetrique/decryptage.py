@@ -1,18 +1,8 @@
 import json
 
 from encryptage import methode_xor, transfo, verification_longeur
-import os
-import sys
 
-
-def resource_path(relative_path):
-    """Retourne le chemin absolu, compatible en développement et avec PyInstaller."""
-    if hasattr(sys, "_MEIPASS"):
-        return os.path.join(sys._MEIPASS, relative_path)
-    return os.path.join(os.path.abspath("."), relative_path)
-
-
-with open(resource_path("ascii_binaire.json"), "r", encoding="utf-8") as ascii_file:
+with open("ascii_binaire.json", "r", encoding="utf-8") as ascii_file:
     caracteres = json.load(ascii_file)
 
 
@@ -22,7 +12,7 @@ def decrypt(message_crypter, clee_cryptage, binaire_key=False):
             raise TypeError("La clée n'est pas en chaine de caractére")
         chaine_final = ""
         if binaire_key:
-            print("Soyez sur de la clée !!")
+            print("Avertissement: Vous éte sur d'utiliser la bonne clée !!")
             chaine_decryptage = clee_cryptage
         else:
             chaine_decryptage = ""

@@ -1,16 +1,6 @@
 import json
-import os
-import sys
 
-
-def resource_path(relative_path):
-    """Retourne le chemin absolu, compatible en développement et avec PyInstaller."""
-    if hasattr(sys, "_MEIPASS"):
-        return os.path.join(sys._MEIPASS, relative_path)
-    return os.path.join(os.path.abspath("."), relative_path)
-
-
-with open(resource_path("ascii_binaire.json"), "r", encoding="utf-8") as ascii_file:
+with open("ascii_binaire.json", "r", encoding="utf-8") as ascii_file:
     caracteres = json.load(ascii_file)
 
 
@@ -80,5 +70,5 @@ def encrypt(message, phrase_clee):
 
 
 if __name__ == "__main__":
-    x = encrypt("40ê²²ê²$$&fesfà(ç('-()))", "20")
+    x = encrypt("40", " 4")
     print(x)
